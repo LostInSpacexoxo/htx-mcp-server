@@ -1,0 +1,39 @@
+{
+  "name": "htx-mcp-server",
+  "version": "0.1.0",
+  "mcpName": "io.github.LostInSpacexoxo/htx-mcp-server",
+  "description": "Guarded HTX Spot and perpetual futures tools over MCP",
+  "type": "module",
+  "license": "MIT",
+  "author": "LostInSpacexoxo",
+  "repository": "github:LostInSpacexoxo/htx-mcp-server",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "htx-mcp-server": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "mcp-configs",
+    "server.json"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --import ./test/offline.mjs --test test/*.test.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "test:live": "npm run build && node scripts/live.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "decimal.js": "10.6.0",
+    "@siebly/htx-api": "1.2.0",
+    "lossless-json": "4.3.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "~5.9.3"
+  }
+}
