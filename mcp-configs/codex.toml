@@ -1,0 +1,4 @@
+[mcp_servers.htx]
+command = "htx-mcp-server"
+args = ["--stdio"]
+env_vars = ["HTX_API_KEY", "HTX_API_SECRET", "HTX_ACCOUNT_ID"]

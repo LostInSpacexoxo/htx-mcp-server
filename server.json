@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LostInSpacexoxo/htx-mcp-server",
+  "description": "Guarded HTX Spot and perpetual futures tools over MCP.",
+  "repository": {
+    "url": "https://github.com/LostInSpacexoxo/htx-mcp-server",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "htx-mcp-server",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

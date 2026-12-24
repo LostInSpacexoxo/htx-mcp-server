@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "htx": { "type": "stdio", "command": "htx-mcp-server", "args": ["--stdio"] }
+  }
+}
