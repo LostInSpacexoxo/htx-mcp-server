@@ -112,9 +112,17 @@ Use `market: "spot"` with `BTC/USDT` or `btcusdt`, and `market: "swap"` with `BT
 - Every live placement reads both supported accounts' open orders across instruments. Both private reads must succeed and the combined count must be strictly below the cap. Admission and submission are serialized across MCP sessions in one process. Exchange visibility delays, other processes and manual trading can change the account between the check and exchange acceptance.
 - A live placement always revalidates the order. The server makes one submission attempt. If the exchange acknowledgment is lost, check HTX order history before retrying. An accepted cancel can race with a fill. Verify final status with the exchange. [HTX Spot order documentation](https://huobiapi.github.io/docs/spot/v1/en/#submit-cancel-for-an-order)
 
-### Captured preview
+### Live keyless MCP output
 
-A fixture-backed stdio client called `htx_preview_order` with `{"market":"swap","symbol":"BTC-USDT","side":"buy","price":"100.009","quantity":"0.50009"}`. The fixture's tick is 0.25 USDT and each contract represents 0.01 BTC. The MCP client returned this JSON in the text content.
+Captured from a real keyless stdio MCP session against live HTX public endpoints (2026-12-24):
+
+- `htx_get_ticker` (`{"market":"spot","symbol":"BTC/USDT"}`):
+  `{"market":"spot","symbol":"btcusdt","last":"47214.52","bid":"47224.32","ask":"47224.33"}`
+- `htx_get_funding_rate` (`{"symbol":"BTC-USDT"}`):
+  `{"symbol":"BTC-USDT","fundingRate":"-0.000009441496082586","fundingTime":"1798099200000","markPrice":"47207.1","indexPrice":"47231.8295"}`
+- `htx_estimate_slippage` (`{"market":"swap","symbol":"BTC-USDT","side":"buy","baseQty":"0.05","depth":5}`):
+  `mid: "47219.45", vwap: "47219.5", slippageBps: "0.010588...", levelsConsumed: 1, fullyFilled: true`
+- `htx_preview_order` (`{"market":"swap","symbol":"BTC-USDT","side":"buy","price":"42486","quantity":"0.01"}`, `--max-notional-usd 5000`):
 
 ```json
 {
@@ -122,19 +130,19 @@ A fixture-backed stdio client called `htx_preview_order` with `{"market":"swap",
   "market": "swap",
   "symbol": "BTC-USDT",
   "side": "buy",
-  "price": "100",
-  "quantity": "0.5",
-  "notional": "50",
+  "price": "42486",
+  "quantity": "0.01",
+  "notional": "424.86",
   "quote": "USDT",
-  "contractSize": "0.01",
+  "contractSize": "0.001",
   "payload": {
     "contract_code": "BTC-USDT",
     "direction": "buy",
     "offset": "open",
     "lever_rate": 1,
     "order_price_type": "limit",
-    "price": "100",
-    "volume": 50
+    "price": "42486",
+    "volume": 10
   }
 }
 ```
