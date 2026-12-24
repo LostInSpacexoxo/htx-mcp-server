@@ -117,16 +117,16 @@ export async function funding(client, symbol) {
     const contract_code = symbolOf({ market: 'swap', symbol });
     const [rate, mark, index] = await Promise.all([
         client.swap.getLinearSwapFundingRate({ contract_code }),
-        client.swap.getLinearSwapMarkKlines({ contract_code, period: '1min', size: 1 }),
-        client.swap.getLinearSwapIndexPrice({ contract_code }),
+        client.swap.getLinearSwapMarkKlines({ contract_code, period: '1min', size: 1 }).catch(() => null),
+        client.swap.getLinearSwapIndexPrice({ contract_code }).catch(() => null),
     ]);
     check(rate.data.contract_code === contract_code && new D(rate.data.funding_rate).isFinite(), 'Invalid funding rate.');
     return {
         symbol: contract_code,
         fundingRate: new D(rate.data.funding_rate).toFixed(),
         fundingTime: rate.data.funding_time,
-        markPrice: mark.data[0] ? amount(mark.data[0].close, 'mark').toFixed() : null,
-        indexPrice: index.data[0] ? amount(index.data[0].index_price, 'index').toFixed() : null,
+        markPrice: mark?.data[0] ? amount(mark.data[0].close, 'mark').toFixed() : null,
+        indexPrice: index?.data[0] ? amount(index.data[0].index_price, 'index').toFixed() : null,
     };
 }
 export async function orderBook(client, input, depth) {
